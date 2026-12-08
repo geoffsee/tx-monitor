@@ -33,7 +33,6 @@ still fails every Monday on missing `caretta-action` (run 47806463355);
 live workflow copies remain blocked by GH013 without Workflows write on
 `RELEASE_TOKEN`.
 
-
 ## Why
 
 - Auto-merge via `GITHUB_TOKEN` merges as `github-actions` and skips push workflows (Auto Tag never ran for lockfile bumps like #82, #86, #97, #98, #99).

@@ -26,4 +26,3 @@ after a non-GITHUB_TOKEN push of the `@xyflow/react` 13 fix (also covering
 Last GH013 rejection still in effect as of 2026-12-08. That week Dependabot
 #103 needed a Biome 2.6.10 schema/docs unstick; Weekly Deploy remains red on
 missing `caretta-action` until live workflow patches can be applied.
-
