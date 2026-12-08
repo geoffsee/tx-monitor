@@ -5,11 +5,11 @@
 This is a Bun + React app with a small, source-first layout.
 
 - `src/` contains runtime code:
-  - `server.ts` and `ws.ts`: Bun server + WebSocket orchestration.
-  - `lib/`: parser, graph state, copilot integration, and persistence helpers.
-  - `components/`: React UI (e.g., `TrafficGraph.tsx`, `Sidebar.tsx`).
-  - `hooks/`: reusable React hooks for layout and selection behavior.
-  - `db/`: Drizzle schema/client/store.
+    - `server.ts` and `ws.ts`: Bun server + WebSocket orchestration.
+    - `lib/`: parser, graph state, copilot integration, and persistence helpers.
+    - `components/`: React UI (e.g., `TrafficGraph.tsx`, `Sidebar.tsx`).
+    - `hooks/`: reusable React hooks for layout and selection behavior.
+    - `db/`: Drizzle schema/client/store.
 - `scripts/verify-publish.ts`: packaging sanity checks.
 - `drizzle/`: SQL migrations.
 - `build/`, `dist/`, `.test-tx-mon.db*`: generated artifacts (keep ignored/not committed).
@@ -40,19 +40,19 @@ This is a Bun + React app with a small, source-first layout.
 - Primary command: `bun test`.
 - CI also requires `bun run typecheck` and `bun run lint` before merging.
 - Recommended local validation before PR:
-  - `bun run lint`
-  - `bun run typecheck`
-  - `bun test`
-  - `bun run build`
+    - `bun run lint`
+    - `bun run typecheck`
+    - `bun test`
+    - `bun run build`
 
 ## Commit & Pull Request Guidelines
 
 - Recent history uses short, imperative-style subjects (e.g., `fix linter config`, `add code guidelines...`).
 - Pre-commit/pre-push hooks run formatting, typecheck, and tests automatically.
 - PRs should include:
-  - A clear summary of user-visible behavior changes.
-  - Commands run (at minimum the four checks above).
-  - Notes for any DB/migration or UI behavior changes.
+    - A clear summary of user-visible behavior changes.
+    - Commands run (at minimum the four checks above).
+    - Notes for any DB/migration or UI behavior changes.
 
 ## Security & Configuration Notes
 

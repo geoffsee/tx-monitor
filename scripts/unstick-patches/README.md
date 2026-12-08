@@ -22,3 +22,8 @@ What they fix:
 Last GH013 rejection: 2026-11-24. That week Auto Tag did cut `v1.1.18`
 after a non-GITHUB_TOKEN push of the `@xyflow/react` 13 fix (also covering
 #99 lockfile); live workflow patches remain blocked without Workflows write.
+
+Last GH013 rejection still in effect as of 2026-12-08. That week Dependabot
+#103 needed a Biome 2.6.10 schema/docs unstick; Weekly Deploy remains red on
+missing `caretta-action` until live workflow patches can be applied.
+

@@ -27,6 +27,13 @@ merge, and major `@xyflow/react` #100 was stuck on merge conflicts plus a
 main as `42fac98` and Auto Tag cut `v1.1.18`; live workflow copies still
 need Workflows write on `RELEASE_TOKEN` (GH013 again this week).
 
+On 2026-12-08 Dependabot #103 was blocked by Biome 2.6.10 lint on
+`AGENTS.md` nested-list indentation (schema still at 2.6.5). Weekly Deploy
+still fails every Monday on missing `caretta-action` (run 47806463355);
+live workflow copies remain blocked by GH013 without Workflows write on
+`RELEASE_TOKEN`.
+
+
 ## Why
 
 - Auto-merge via `GITHUB_TOKEN` merges as `github-actions` and skips push workflows (Auto Tag never ran for lockfile bumps like #82, #86, #97, #98, #99).
