@@ -1,14 +1,14 @@
 # CI unstick patches (apply when RELEASE_TOKEN has `workflows` write)
 
 Fine-grained PATs without the Workflows permission cannot push
-`.github/workflows/*`. Prefer `.github/unstick-patches/` (includes Weekly
+`.github/workflows/*`. Prefer `scripts/unstick-patches/` (includes Weekly
 Deploy). Copy onto main once the token has that scope:
 
 ```bash
-cp .github/unstick-patches/dependabot-auto-merge.yml .github/workflows/
-cp .github/unstick-patches/update-outdated-prs.yml .github/workflows/
-cp .github/unstick-patches/auto-tag.yml .github/workflows/
-cp .github/unstick-patches/weekly-deploy.yml .github/workflows/
+cp scripts/unstick-patches/dependabot-auto-merge.yml .github/workflows/
+cp scripts/unstick-patches/update-outdated-prs.yml .github/workflows/
+cp scripts/unstick-patches/auto-tag.yml .github/workflows/
+cp scripts/unstick-patches/weekly-deploy.yml .github/workflows/
 ```
 
 What they fix:
@@ -26,3 +26,8 @@ after a non-GITHUB_TOKEN push of the `@xyflow/react` 13 fix (also covering
 Last GH013 rejection still in effect as of 2026-12-08. That week Dependabot
 #103 needed a Biome 2.6.10 schema/docs unstick; Weekly Deploy remains red on
 missing `caretta-action` until live workflow patches can be applied.
+
+Last GH013 rejection still in effect as of 2026-12-15. That week Dependabot
+#104 (codeql-action) and the bun-minor-and-patch lockfile bump landed on
+main; Auto Tag cut `v1.1.20`. Weekly Deploy is still red on missing
+`caretta-action` until these live workflow patches can be applied.
