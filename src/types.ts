@@ -102,11 +102,7 @@ export type ProcessSummary = {
 
 /** Why an entity was dropped from in-memory state (telemetry, not silent loss). */
 export type EvictionReason =
-    | "host_cap"
-    | "flow_cap"
-    | "flow_orphan"
-    | "packet_window"
-    | "summary_mode";
+    "host_cap" | "flow_cap" | "flow_orphan" | "packet_window" | "summary_mode";
 
 export type EvictionByReason = Record<EvictionReason, number>;
 
