@@ -31,3 +31,9 @@ Last GH013 rejection still in effect as of 2026-12-15. That week Dependabot
 #104 (codeql-action) and the bun-minor-and-patch lockfile bump landed on
 main; Auto Tag cut `v1.1.20`. Weekly Deploy is still red on missing
 `caretta-action` until these live workflow patches can be applied.
+
+Last GH013 rejection still in effect as of 2026-12-21. That week Dependabot
+#107 needed a Biome 2.6.11 schema bump plus formatter fix in `src/types.ts`;
+it was merged with the PAT (not GITHUB_TOKEN auto-merge) so Auto Tag cut
+`v1.1.21`. #106 (codeql-action) auto-merged via GITHUB_TOKEN and skipped Test
+on main. Weekly Deploy is still red on missing `caretta-action`.
