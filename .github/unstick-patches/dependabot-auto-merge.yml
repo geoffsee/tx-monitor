@@ -1,10 +1,11 @@
 name: Dependabot auto-merge
 
-# pull_request_target runs in the base-branch context so repository secrets
-# (RELEASE_TOKEN) are available. Dependabot pull_request events cannot read
-# those secrets, and merges performed with GITHUB_TOKEN do not trigger
-# downstream push workflows (Auto Tag / Test on main).
-on: pull_request_target
+# pull_request is required: GitHub blocks pull_request_target by default on
+# public repositories (enforced 2026-12-02). Dependabot-triggered pull_request
+# runs can read Dependabot secrets, not Actions secrets. Store RELEASE_TOKEN
+# as a Dependabot secret so merges retrigger Auto Tag / Test on main.
+# GITHUB_TOKEN merges skip those push workflows.
+on: pull_request
 
 permissions:
   contents: write
@@ -20,8 +21,9 @@ jobs:
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           if [ -z "$RELEASE_TOKEN" ]; then
-            echo "::error::RELEASE_TOKEN is not set. Auto-merge with GITHUB_TOKEN" \
-                 "does not trigger push workflows (Auto Tag / CI on main)."
+            echo "::error::RELEASE_TOKEN is not set as a Dependabot secret." \
+                 "Auto-merge with GITHUB_TOKEN does not trigger push workflows" \
+                 "(Auto Tag / CI on main)."
             exit 1
           fi
 

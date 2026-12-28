@@ -4,6 +4,7 @@ These files are not live yet. Copy them over `.github/workflows/` with a token
 that has **Workflows** write permission:
 
 ```bash
+cp .github/unstick-patches/ci.yml .github/workflows/
 cp .github/unstick-patches/dependabot-auto-merge.yml .github/workflows/
 cp .github/unstick-patches/update-outdated-prs.yml .github/workflows/
 cp .github/unstick-patches/auto-tag.yml .github/workflows/
@@ -33,14 +34,22 @@ still fails every Monday on missing `caretta-action` (run 47806463355);
 live workflow copies remain blocked by GH013 without Workflows write on
 `RELEASE_TOKEN`.
 
+On 2026-12-28 Dependabot #108 sat open with green required checks and
+auto-merge enabled. It was merged with the PAT so Auto Tag cut `v1.1.22`.
+Test `pull_request_target` still fails at startup (run 52264907124) under
+GitHub's public-repo default. Weekly Deploy failed again on missing
+`caretta-action` (run 52265964184). Pushing live workflow copies, including
+`scripts/unstick-patches/ci.yml`, was rejected with GH013.
+
 ## Why
 
 - Auto-merge via `GITHUB_TOKEN` merges as `github-actions` and skips push workflows (Auto Tag never ran for lockfile bumps like #82, #86, #97, #98, #99).
-- Prefer `pull_request_target` + `RELEASE_TOKEN` so Dependabot merges retrigger Auto Tag / Test on main.
+- Prefer `pull_request` + `RELEASE_TOKEN` stored as a Dependabot secret so Dependabot merges retrigger Auto Tag / Test on main. `pull_request_target` is blocked by default on public repositories since 2026-12-02.
+- Test should use `pull_request`, not `pull_request_target`. The latter now fails at startup on this public repo and previously checked out untrusted PR heads.
 - Weekly Deploy called unreachable `geoffsee/caretta-action` (404 every Monday, including 2026-11-16 run 43836705198 and 2026-11-23 run 45155783377); patch ships a lockfile-based safety-net release instead.
 - Update-outdated-PRs must comment as `RELEASE_TOKEN` (Dependabot ignores `GITHUB_TOKEN` rebase comments).
 - Auto Tag should reformat `package.json` after `npm version` so Release lint stays green.
 
-`RELEASE_TOKEN` also needs Contents, Pull requests, Actions, and **Workflows** write.
+`RELEASE_TOKEN` also needs Contents, Pull requests, Actions, and **Workflows** write. Copy the same token into Dependabot secrets for auto-merge.
 
 Related: https://github.com/geoffsee/tx-monitor/issues/81
